@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Gapjoon · گپ‌جون</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('gapjoon.theme') || 'system';
+          var dark =
+            t === 'dark' ||
+            (t === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = t;
+          document.documentElement.dataset.resolved = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Welcome / register -->
+      <section id="welcome" class="screen" hidden>
+        <div class="welcome-inner">
+          <p class="brand">Gapjoon <span lang="fa">گپ‌جون</span></p>
+          <h1>Choose a username</h1>
+          <p class="lede">
+            One shared room on this network. No password — keep this browser’s
+            storage if you want the same name next time.
+          </p>
+          <form id="register-form" autocomplete="username">
+            <label for="username-input">Username</label>
+            <input
+              id="username-input"
+              name="username"
+              type="text"
+              maxlength="24"
+              minlength="2"
+              required
+              dir="auto"
+              spellcheck="false"
+              placeholder="e.g. سارا or Alex"
+            />
+            <p id="register-error" class="error" role="alert" hidden></p>
+            <button type="submit" id="register-btn">Enter chat</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Chat -->
+      <section id="chat" class="screen" hidden>
+        <header class="topbar">
+          <div class="topbar-brand">
+            <span class="brand-sm">Gapjoon</span>
+            <span class="conn" id="conn-status" data-state="connecting">Connecting…</span>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="theme-btn" class="icon-btn" title="Theme" aria-label="Cycle theme">
+              Theme
+            </button>
+            <button type="button" id="logout-btn" class="icon-btn" title="Log out">
+              Log out
+            </button>
+            <button type="button" id="online-toggle" class="icon-btn" aria-expanded="false" aria-controls="sidebar">
+              Online
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-layout">
+          <main class="messages-pane">
+            <div class="load-older-wrap">
+              <button type="button" id="load-older" hidden>Load older messages</button>
+            </div>
+            <div id="messages" class="messages" role="log" aria-live="polite"></div>
+          </main>
+
+          <aside id="sidebar" class="sidebar" hidden>
+            <h2>Online</h2>
+            <ul id="online-list"></ul>
+          </aside>
+        </div>
+
+        <form id="composer" class="composer">
+          <label class="sr-only" for="draft">Message</label>
+          <textarea
+            id="draft"
+            rows="1"
+            maxlength="4000"
+            dir="auto"
+            placeholder="Message… (Enter to send, Shift+Enter for newline)"
+          ></textarea>
+          <button type="submit" id="send-btn">Send</button>
+        </form>
+      </section>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
